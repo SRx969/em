@@ -144,7 +144,7 @@ it('initialSettings', () => {
 `)
 })
 
-it('two root thoughts', async () => {
+it('two root thoughts', () => {
   const text = `- a
   - b
 - c
@@ -154,7 +154,7 @@ it('two root thoughts', async () => {
     .toBe(text)
 })
 
-it('skip root token', async () => {
+it('skip root token', () => {
 
   const text = `- ${ROOT_TOKEN}
   - a
@@ -185,7 +185,7 @@ it('skip root token', async () => {
     - d`)
 })
 
-it('skip em token', async () => {
+it('skip em token', () => {
 
   const text = `- ${EM_TOKEN}
   - a
@@ -214,4 +214,35 @@ it('skip em token', async () => {
     - b
   - c
     - d`)
+})
+
+it('duplicate thoughts', () => {
+
+  const text = `
+  - a
+    - m
+  - b
+    - m
+  `
+
+  const now = timestamp()
+
+  const {
+    contextIndexUpdates: contextIndex,
+    thoughtIndexUpdates: thoughtIndex,
+  } = importText(RANKED_ROOT, text, { lastUpdated: now })(NOOP, initialState)
+
+  expect(thoughtIndex[hashThought('m')]).toEqual({
+    value: 'm',
+    contexts: [{
+      context: ['a'],
+      rank: 0,
+    }, {
+      context: ['b'],
+      rank: 0,
+    }],
+    created: now,
+    lastUpdated: now,
+  })
+
 })
