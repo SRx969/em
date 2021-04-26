@@ -19,13 +19,13 @@ let fixContextIndex = (max = 100000) => {
         if (!cx.context) return
 
         // subcontexts
-        cx.context.forEach((value, i) => {
+        // Note: Concat lexeme value too else it won't check for it's ancestor io contextIndex
+        [...cx.context, lexeme.value].forEach((value, i) => {
 
           // don't check root
           if (i === 0) return
 
           const context = cx.context.slice(0, i)
-
           // get children of the lexeme context
           const encoded = em.hashContext(context)
           const parentEntry = contextIndex[encoded]
