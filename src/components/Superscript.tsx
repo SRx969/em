@@ -4,8 +4,6 @@ import { hasLexeme, getContexts, rootedParentOf } from '../selectors'
 import { HOME_TOKEN } from '../constants'
 import { parentOf, equalArrays, head, headValue, pathToContext } from '../util'
 import { Child, Context, Index, SimplePath, State } from '../@types'
-import { commonStyles } from '../style/commonStyles'
-import { Text } from './Text.native'
 
 interface SuperscriptProps {
   contextViews?: Index<boolean>
@@ -65,19 +63,19 @@ const Superscript: FC<SuperscriptProps> = ({ empty, numContexts, showSingle, sup
   //   .reduce((charCount, child) => charCount + child.length, 0)
 
   return (
-    <Text style={commonStyles.whiteText}>
+    <span className='superscript-container'>
       {
         !empty && superscript && numContexts! > (showSingle ? 0 : 1) ? (
-          <Text>
+          <span className='num-contexts'>
             {' '}
             {/* Make the container position:relative so that the modal is positioned correctly */}
-            {numContexts ? `${numContexts}` : null}
+            {numContexts ? <sup>{numContexts}</sup> : null}
             {/* render the depth-bar inside the superscript so that it gets re-rendered with it */}
             {/* <DepthBar/> */}
-          </Text>
+          </span>
         ) : null /* <DepthBar/> */
       }
-    </Text>
+    </span>
   )
 }
 
