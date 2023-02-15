@@ -1,7 +1,7 @@
 import Shortcut from '../@types/Shortcut'
+import formatSelection from '../action-creators/formatSelection'
 import Icon from '../components/icons/UnderlineIcon'
 import getThoughtById from '../selectors/getThoughtById'
-import formatSelection from '../util/formatSelection'
 import head from '../util/head'
 import isDocumentEditable from '../util/isDocumentEditable'
 
@@ -13,9 +13,8 @@ const underline: Shortcut = {
   svg: Icon,
   keyboard: { key: 'u', meta: true },
   canExecute: getState => isDocumentEditable() && !!getState().cursor,
-  exec: (dispatch, getState) => {
-    const state = getState()
-    formatSelection(state, 'underline')
+  exec: dispatch => {
+    dispatch(formatSelection('underline'))
   },
   isActive: getState => {
     const state = getState()
