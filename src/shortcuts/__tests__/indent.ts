@@ -99,5 +99,39 @@ describe('indent', () => {
 
       expect(exported).toEqual(expectedOutput)
     })
+
+    it('indents parent/child thoughts', () => {
+      const store = createTestStore()
+
+      store.dispatch([
+        importText({
+          text: `
+          - a
+            - b
+          - c
+            - d
+          - e
+            - f
+          `,
+        }),
+        setCursor(['c']),
+        addMulticursor(['c', 'd']),
+        addMulticursor(['e']),
+      ])
+
+      executeShortcutWithMulticursor(indentShortcut, { store })
+
+      const exported = exportContext(store.getState(), [HOME_TOKEN], 'text/plain')
+
+      const expectedOutput = `- ${HOME_TOKEN}
+  - a
+    - b
+    - c
+      - d
+    - e
+      - f`
+
+      expect(exported).toEqual(expectedOutput)
+    })
   })
 })
