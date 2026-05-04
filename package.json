@@ -142,7 +142,7 @@
     "workbox-window": "^7.1.0",
     "xhtml-purifier": "^0.4.1",
     "y-indexeddb": "https://github.com/raineorshine/y-indexeddb#y-indexeddb-multiplex",
-    "y-protocols": "^1.0.6",
+    "y-protocols": "^1.0.7",
     "yallist": "^5.0.0",
     "yjs": "^13.6.20"
   },
